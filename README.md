@@ -15,7 +15,7 @@ The reusable pipeline scripts live in `data_prep/`, organized by stage:
 - **Stage 1 (`stage1_processing/`)** — per-year R-bridge + QC + maturity-DOY + location reference (source-specific extraction → shared R formatting → Files4Upload)
 - **Stage 2 (`stage2_corpus/`)** — cross-year corpus assembly, check curation, `IsCheck` rebuild, wide-format build, and the era-split
 
-RGG modeling and diagnostics live in `analysis/`; superseded scripts, one-off per-year fix/run instances, backups, and historical logs are kept under `archive/` (history preserved).
+
 
 All final output tables follow a standardized schema:
 
@@ -39,7 +39,7 @@ All final output tables follow a standardized schema:
 ## Pipeline Architecture
 
 ```
-HISTORICAL PATH (pre-2020)              ANNUAL PATH (2024+)
+HISTORICAL PATH (pre-2020)              ANNUAL PATH (2022+)
 ────────────────────────────────        ────────────────────────────────
 STEP 1H — Python extraction:            STEP 1A — R extraction:
   extract_nust_xlsx.py                    NUST_StrainsTable_Processing.R
@@ -77,7 +77,7 @@ STEP 1H — Python extraction:            STEP 1A — R extraction:
 
 ## Usage
 
-### Annual Data (2024+)
+### Annual Data (2022+)
 
 1. Edit `run_nust_pipeline.R` — set `YEAR` and `DATA_DIR`:
    ```r
